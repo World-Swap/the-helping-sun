@@ -1092,6 +1092,24 @@ dialog.lb::backdrop{background:#070B12}
     if (e.key === 'ArrowRight') { e.preventDefault(); show(i+1); }
     if (e.key === 'ArrowLeft')  { e.preventDefault(); show(i-1); }
   });
+
+  // On a phone the arrows are hidden, so without this there is no way out of a
+  // photograph but closing the lightbox. Swipe left and right to move through.
+  (function(){
+    var x0 = null, y0 = null;
+    lb.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function(e){
+      if (x0 === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
+
 })();
 </script>
 <footer class="foot">

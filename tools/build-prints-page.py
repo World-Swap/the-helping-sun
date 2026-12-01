@@ -105,20 +105,20 @@ HOME = "site/index.html"
 # screenful. These carry class "shot", so the existing lightbox picks them all
 # up and opening one starts at the right photograph.
 slides = "\n".join(
-f'''      <figure class="shot ss-slide" data-slug="{m['slug']}" data-title="{label(m)}" data-when="{m['when']}" data-place="{m['place']}" data-collection="{collection(m)}">
+f'''      <figure class="shot" data-slug="{m['slug']}" data-title="{label(m)}" data-when="{m['when']}" data-place="{m['place']}" data-collection="{collection(m)}">
         <button type="button" class="shot-btn" aria-label="Enlarge photograph from {m['when']}">
           <img src="gallery/{m['slug']}-t.jpg" alt="Photograph taken {m['when']} at {m['place']}" loading="lazy" decoding="async" width="{m['w']}" height="{m['h']}">
         </button>
         <figcaption><span class="t">{short(m)}</span><span class="w">{sub(m)}</span></figcaption>
-      </figure>''' for m in man)
+      </figure>''' for m in man[:30])
 
 h = open(HOME).read()
-new_h, n2 = re.subn(r'(<div class="ss-track" id="ss-track">\n).*?(\n      </div><!-- /ss-track -->)',
-                    lambda _: _.group(1) + slides + _.group(2),
+new_h, n2 = re.subn(r'(<div class="gal-grid" id="gal-grid">)\n?.*?(\s*</div><!-- /gal-grid -->)',
+                    lambda _: _.group(1) + "\n" + slides + _.group(2),
                     h, count=1, flags=re.S)
 if n2 != 1:
-    raise SystemExit("could not locate the slideshow track in " + HOME)
-new_h = re.sub(r'<span id="ss-total">\d+</span>', f'<span id="ss-total">{len(man)}</span>', new_h)
+    raise SystemExit("could not locate the gallery grid in " + HOME)
+new_h = re.sub(r'<span id="gal-total">\d+</span>', f'<span id="gal-total">{len(man)}</span>', new_h)
 new_h = re.sub(r'See all \d+ photographs', f'See all {len(man)} photographs', new_h)
 new_h = re.sub(r'Browse all \d+ photographs', f'Browse all {len(man)} photographs', new_h)
 
