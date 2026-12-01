@@ -277,7 +277,7 @@ textarea{min-height:128px;resize:vertical;line-height:1.55}
 .ss-track::-webkit-scrollbar{display:none}
 .ss-slide{flex:0 0 calc(50% - 7px);scroll-snap-align:start;margin:0;min-width:0}
 @media (min-width:700px){.ss-slide{flex:0 0 calc(33.333% - 10px)}}
-@media (min-width:1080px){.ss-slide{flex:0 0 calc(25% - 12px)}}
+@media (min-width:1080px){.ss-slide{flex:0 0 calc(33.333% - 10px)}}
 .ss-slide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
   border-radius:12px;display:block;background:#0b1018}
 .ss-slide .shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -319,6 +319,9 @@ textarea{min-height:128px;resize:vertical;line-height:1.55}
   text-transform:uppercase;opacity:.55}
 .ev-link{margin:16px 0 0;font-size:15.5px}
 .ev-link a{color:var(--sun);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.hero-price{margin:14px 0 0;font-family:var(--ff-mono);font-size:12px;letter-spacing:.05em;
+  text-transform:uppercase;opacity:.75}
+.hero-price strong{color:var(--sun);font-weight:600}
 dialog.lb{border:0;padding:0;background:#070B12;max-width:100vw;max-height:100vh;width:100%;height:100%}
 dialog.lb::backdrop{background:#070B12}
 .lb-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -345,7 +348,6 @@ dialog.lb::backdrop{background:#070B12}
     <span class="note">The Helping Sun is not an emergency service.</span>
   </div>
 </div>
-    <p class="ev-link"><a href="/evening">One evening, in order &mdash; 14 frames of a single sunset &rarr;</a></p>
 
 <header class="site-head">
   <div class="wrap">
@@ -358,11 +360,12 @@ dialog.lb::backdrop{background:#070B12}
       The Helping Sun
     </a>
     <nav class="nav">
-      <a class="vote-link" href="https://photography.maxim.com/t/NY2NKGFU" target="_blank" rel="noopener">Vote</a>
-      <a href="https://ian-sun.pixels.com/shop" target="_blank" rel="noopener">Shop</a>
       <a href="#gallery">Gallery</a>
-      <a href="#story">Why</a>
-      <a href="#areas">Get help</a>
+      <a href="https://ian-sun.pixels.com/shop" target="_blank" rel="noopener">Prints</a>
+      <a href="/evening">One evening</a>
+      <a href="#story">About</a>
+      <a href="#areas">Support</a>
+      <a class="vote-link" href="https://photography.maxim.com/t/NY2NKGFU" target="_blank" rel="noopener">Vote</a>
     </nav>
     <a class="btn" href="https://ian-sun.pixels.com/shop" target="_blank" rel="noopener">Shop prints &rarr;</a>
   </div>
@@ -383,22 +386,11 @@ dialog.lb::backdrop{background:#070B12}
       <a class="btn btn--ghost" href="#gallery">See the photographs</a>
     </div>
     <p class="credit">First Light · 6:43 am, 4 November 2026</p>
+      <p class="hero-price">Archival prints, canvas, metal and acrylic &middot; <strong>from $17</strong> &middot; printed and posted worldwide</p>
   </div>
 </section>
 
 <main id="main">
-
-<section class="vote-band">
-  <div class="wrap">
-    <p class="vote-kicker">Maxim Photography Contest</p>
-    <h2 class="vote-head">I'm still in the contest, and climbing.</h2>
- <p class="vote-copy"><strong>One free vote a day.</strong> It runs in rounds and I keep advancing &mdash; every round has its own deadline and its own leaderboard, so a vote today counts for the round I'm actually in.</p>/p>
-    <p class="vote-cta">
-      <a class="btn btn--vote" href="https://photography.maxim.com/t/NY2NKGFU" target="_blank" rel="noopener">Vote for me &rarr;</a>
-      <span class="vote-note">Opens on Maxim's site &middot; nothing here changes</span>
-    </p>
-  </div>
-</section>
 
 <section class="band" id="gallery">
   <div class="wrap">
@@ -1299,6 +1291,7 @@ dialog.lb::backdrop{background:#070B12}
         <button class="ss-btn" id="ss-next" type="button" aria-label="Next photographs">&rsaquo;</button>
       </div>
     </div>
+    <p class="ev-link"><a href="/evening">One evening, in order &mdash; 14 frames of a single sunset &rarr;</a></p>
     <p style="margin-top:26px"><a class="btn btn--line" href="/prints">See all 147 photographs →</a></p>
   </div>
 </section>
@@ -1330,6 +1323,18 @@ dialog.lb::backdrop{background:#070B12}
     <p style="margin-top:34px;display:flex;gap:13px;flex-wrap:wrap">
       <a class="btn" href="https://ian-sun.pixels.com/shop" target="_blank" rel="noopener">Shop all prints &rarr;</a>
       <a class="btn btn--ghost" href="/prints">Browse all 147 photographs</a>
+    </p>
+  </div>
+</section>
+
+<section class="vote-band">
+  <div class="wrap">
+    <p class="vote-kicker">Maxim Photography Contest</p>
+    <h2 class="vote-head">I'm still in the contest, and climbing.</h2>
+ <p class="vote-copy"><strong>One free vote a day.</strong> It runs in rounds and I keep advancing &mdash; every round has its own deadline and its own leaderboard, so a vote today counts for the round I'm actually in.</p>/p>
+    <p class="vote-cta">
+      <a class="btn btn--vote" href="https://photography.maxim.com/t/NY2NKGFU" target="_blank" rel="noopener">Vote for me &rarr;</a>
+      <span class="vote-note">Opens on Maxim's site &middot; nothing here changes</span>
     </p>
   </div>
 </section>
